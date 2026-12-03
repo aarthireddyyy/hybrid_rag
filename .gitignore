@@ -1,0 +1,22 @@
+# Environment variables & secrets
+.env
+
+# Python cache & build files
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local vector database & model caches
+vectorstore/
+.cache/
+
+# Editor & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
