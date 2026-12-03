@@ -2,7 +2,9 @@ import html
 import re
 from pathlib import Path
 
+# pyrefly: ignore[missing-import]
 import chromadb
+# pyrefly: ignore[missing-import]
 from fastembed import TextEmbedding
 
 from src.config import (
