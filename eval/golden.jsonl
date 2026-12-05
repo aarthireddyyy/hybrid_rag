@@ -1,0 +1,43 @@
+{"id": "d01", "type": "direct", "query": "How do I define path parameters in FastAPI?", "expected_sources": ["tutorial/path-params.md"]}
+{"id": "d02", "type": "direct", "query": "How do I declare optional query parameters with default values?", "expected_sources": ["tutorial/query-params.md"]}
+{"id": "d03", "type": "direct", "query": "How do I send a JSON request body using a Pydantic model?", "expected_sources": ["tutorial/body.md"]}
+{"id": "d04", "type": "direct", "query": "How do I handle file uploads?", "expected_sources": ["tutorial/request-files.md"]}
+{"id": "d05", "type": "direct", "query": "How do I enable CORS for my frontend origin?", "expected_sources": ["tutorial/cors.md"]}
+{"id": "d06", "type": "direct", "query": "How do I run a task after returning a response?", "expected_sources": ["tutorial/background-tasks.md"]}
+{"id": "d07", "type": "direct", "query": "How do I split a large app into multiple files with routers?", "expected_sources": ["tutorial/bigger-applications.md"]}
+{"id": "d08", "type": "direct", "query": "How do I write tests for my FastAPI app?", "expected_sources": ["tutorial/testing.md"]}
+{"id": "d09", "type": "direct", "query": "How do I serve static files like CSS and images?", "expected_sources": ["tutorial/static-files.md"]}
+{"id": "d10", "type": "direct", "query": "How do I use WebSockets in FastAPI?", "expected_sources": ["advanced/websockets.md"]}
+{"id": "d11", "type": "direct", "query": "How do I build a FastAPI app into a Docker image?", "expected_sources": ["deployment/docker.md"]}
+{"id": "d12", "type": "direct", "query": "How do I read configuration from environment variables with Pydantic settings?", "expected_sources": ["advanced/settings.md"]}
+{"id": "d13", "type": "direct", "query": "How do I connect to a SQL database?", "expected_sources": ["tutorial/sql-databases.md"]}
+{"id": "d14", "type": "direct", "query": "How do I stream server-sent events to the client?", "expected_sources": ["tutorial/server-sent-events.md"]}
+{"id": "s01", "type": "symbol", "query": "What does FastAPI(..., strict_content_type=...) do?", "expected_sources": ["advanced/strict-content-type.md"]}
+{"id": "s02", "type": "symbol", "query": "What is max_body_size?", "expected_sources": ["advanced/request-body-limits.md"]}
+{"id": "s03", "type": "symbol", "query": "HTTP status code 422", "expected_sources": ["tutorial/handling-errors.md", "tutorial/query-params.md", "advanced/additional-responses.md"]}
+{"id": "s04", "type": "symbol", "query": "RequestValidationError", "expected_sources": ["tutorial/handling-errors.md"]}
+{"id": "s05", "type": "symbol", "query": "response_model_exclude_unset", "expected_sources": ["tutorial/response-model.md"]}
+{"id": "s06", "type": "symbol", "query": "app.dependency_overrides", "expected_sources": ["advanced/testing-dependencies.md"]}
+{"id": "s07", "type": "symbol", "query": "separate_input_output_schemas=False", "expected_sources": ["how-to/separate-openapi-schemas.md"]}
+{"id": "s08", "type": "symbol", "query": "swagger_ui_parameters", "expected_sources": ["how-to/configure-swagger-ui.md"]}
+{"id": "s09", "type": "symbol", "query": "generate_unique_id_function", "expected_sources": ["advanced/generate-clients.md"]}
+{"id": "s10", "type": "symbol", "query": "SecurityScopes", "expected_sources": ["advanced/security/oauth2-scopes.md"]}
+{"id": "s11", "type": "symbol", "query": "WSGIMiddleware", "expected_sources": ["advanced/wsgi.md"]}
+{"id": "s12", "type": "symbol", "query": "openapi_url=None", "expected_sources": ["tutorial/metadata.md", "how-to/conditional-openapi.md"]}
+{"id": "s13", "type": "symbol", "query": "uvicorn --forwarded-allow-ips", "expected_sources": ["advanced/behind-a-proxy.md", "deployment/https.md"]}
+{"id": "s14", "type": "symbol", "query": "WWW-Authenticate header", "expected_sources": ["how-to/authentication-error-status-code.md", "advanced/security/http-basic-auth.md", "tutorial/security/simple-oauth2.md"]}
+{"id": "m01", "type": "multi", "query": "How do I use a dependency to get the current user from an OAuth2 bearer token?", "expected_sources": ["tutorial/dependencies/index.md", "tutorial/security/get-current-user.md"]}
+{"id": "m02", "type": "multi", "query": "How do I override a database dependency with a test database in tests?", "expected_sources": ["advanced/testing-dependencies.md", "how-to/testing-database.md"]}
+{"id": "m03", "type": "multi", "query": "How do I raise an HTTPException inside a dependency that uses yield?", "expected_sources": ["tutorial/dependencies/dependencies-with-yield.md", "tutorial/handling-errors.md"]}
+{"id": "m04", "type": "multi", "query": "How do I accept form fields and an uploaded file in the same request?", "expected_sources": ["tutorial/request-forms-and-files.md", "tutorial/request-files.md"]}
+{"id": "m05", "type": "multi", "query": "How do I run startup code with lifespan and test it?", "expected_sources": ["advanced/events.md", "advanced/testing-events.md"]}
+{"id": "m06", "type": "multi", "query": "How do I hash passwords and issue JWT tokens with OAuth2 scopes?", "expected_sources": ["tutorial/security/oauth2-jwt.md", "advanced/security/oauth2-scopes.md"]}
+{"id": "m07", "type": "multi", "query": "How do I set a custom status code and add a response header in a path operation?", "expected_sources": ["advanced/response-change-status-code.md", "advanced/response-headers.md"]}
+{"id": "m08", "type": "multi", "query": "How do I deploy behind a reverse proxy with HTTPS termination?", "expected_sources": ["advanced/behind-a-proxy.md", "deployment/https.md"]}
+{"id": "m09", "type": "multi", "query": "How do I add a dependency to a whole router or to every path operation in the app?", "expected_sources": ["tutorial/dependencies/global-dependencies.md", "tutorial/bigger-applications.md"]}
+{"id": "n01", "type": "negative", "query": "How do I configure Django migrations?", "expected_sources": []}
+{"id": "n02", "type": "negative", "query": "How do I train a ResNet model in PyTorch?", "expected_sources": []}
+{"id": "n03", "type": "negative", "query": "What is the best recipe for chocolate chip cookies?", "expected_sources": []}
+{"id": "n04", "type": "negative", "query": "How do I set up React Router in a Next.js app?", "expected_sources": []}
+{"id": "n05", "type": "negative", "query": "How do I write a Flask blueprint with Jinja macros?", "expected_sources": []}
+{"id": "n06", "type": "negative", "query": "How do I configure Kubernetes Horizontal Pod Autoscaler metrics?", "expected_sources": []}

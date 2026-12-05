@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+# pyrefly: ignore[missing-import]
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -30,7 +31,7 @@ GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
 def get_groq_api_key() -> str:
     """Return the Groq API key from environment variables or raise a clear error."""
     api_key = os.getenv("GROQ_API_KEY", "").strip()
-    if not api_key or api_key == "your_groq_api_key_here":
+    if not api_key:
         raise ValueError(
             "GROQ_API_KEY is missing. Add your real key to the .env file."
         )
