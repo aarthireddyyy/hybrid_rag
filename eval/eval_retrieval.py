@@ -1,5 +1,6 @@
 import argparse
 import json
+from math import log2
 from pathlib import Path
 from typing import Callable
 
@@ -20,54 +21,65 @@ def load_golden(path: Path = GOLDEN_PATH) -> list[dict]:
     return rows
 
 
+# All metrics take:
+#   ranked   - unique source files in rank order (top-K chunks, duplicates removed)
+#   expected - set of relevant source files
+#   match    - "all": every expected file is needed; "any": one expected file is enough
+
+
 # ---------------------------------------------------------------------------
 # 1. HIT RATE @ K
 # "Did we find AT LEAST ONE right file in the top K chunks?" -> 1.0 or 0.0
 # ---------------------------------------------------------------------------
-def hit_rate_at_k(retrieved_sources: list[str], expected_sources: list[str]) -> float:
-    expected = set(expected_sources)
-    return 1.0 if any(src in expected for src in retrieved_sources) else 0.0
+def hit_rate_at_k(ranked: list[str], expected: set[str], match: str) -> float:
+    return 1.0 if any(src in expected for src in ranked) else 0.0
 
 
 # ---------------------------------------------------------------------------
 # 2. RECALL @ K
-# "Out of ALL the expected files, what fraction did we find in the top K?"
+# "Out of the expected files, what fraction did we find?" ("any" rows: same as hit)
 # ---------------------------------------------------------------------------
-def recall_at_k(retrieved_sources: list[str], expected_sources: list[str]) -> float:
-    expected = set(expected_sources)
-    found = set(retrieved_sources) & expected
-    return len(found) / len(expected)
+def recall_at_k(ranked: list[str], expected: set[str], match: str) -> float:
+    if match == "any":
+        return hit_rate_at_k(ranked, expected, match)
+    return len(set(ranked) & expected) / len(expected)
 
 
 # ---------------------------------------------------------------------------
 # 3. MRR (Mean Reciprocal Rank) @ K
 # "How close to #1 was the FIRST right file?" (1st=1.0, 2nd=0.5, 3rd=0.33...)
 # ---------------------------------------------------------------------------
-def reciprocal_rank_at_k(retrieved_sources: list[str], expected_sources: list[str]) -> float:
-    expected = set(expected_sources)
-    for rank, src in enumerate(retrieved_sources, start=1):
+def reciprocal_rank_at_k(ranked: list[str], expected: set[str], match: str) -> float:
+    for rank, src in enumerate(ranked, start=1):
         if src in expected:
             return 1.0 / rank
     return 0.0
 
 
 # ---------------------------------------------------------------------------
-# 4. PRECISION @ K (chunk-level)
-# "Out of the K chunks returned, how many actually came from expected files?"
+# 4. nDCG @ K (binary relevance, file-level)
+# "Are the relevant files ranked near the top?" Rewards good ordering (reranking).
 # ---------------------------------------------------------------------------
-def precision_at_k(retrieved_sources: list[str], expected_sources: list[str]) -> float:
-    if not retrieved_sources:
-        return 0.0
-    expected = set(expected_sources)
-    relevant_chunks = sum(1 for src in retrieved_sources if src in expected)
-    return relevant_chunks / len(retrieved_sources)
+def ndcg_at_k(ranked: list[str], expected: set[str], match: str) -> float:
+    gains = [src in expected for src in ranked]
+    if match == "any":
+        # Only the first relevant file earns credit; extra alternatives add nothing
+        first = gains.index(True) if True in gains else -1
+        gains = [i == first for i in range(len(gains))]
+        n_ideal = 1
+    else:
+        # ponytail: assumes len(expected) <= K (max is 3, K=5); cap at K if that changes
+        n_ideal = len(expected)
+    dcg = sum(g / log2(i + 2) for i, g in enumerate(gains))
+    idcg = sum(1 / log2(i + 2) for i in range(n_ideal))
+    return dcg / idcg
 
 
-METRICS: dict[str, Callable[[list[str], list[str]], float]] = {
+METRICS: dict[str, Callable[[list[str], set[str], str], float]] = {
     "hit_rate": hit_rate_at_k,
     "recall": recall_at_k,
     "mrr": reciprocal_rank_at_k,
-    "precision": precision_at_k,
+    "ndcg": ndcg_at_k,
 }
 
 
@@ -89,8 +101,8 @@ def evaluate_metric(evaluated: list[dict], metric_name: str, top_k: int) -> None
     misses: list[dict] = []
 
     for row in positive_rows:
-        retrieved_sources = [h["source"] for h in row["hits"]]
-        score = metric_fn(retrieved_sources, row["expected_sources"])
+        ranked = list(dict.fromkeys(h["source"] for h in row["hits"]))
+        score = metric_fn(ranked, set(row["expected_sources"]), row.get("match", "all"))
         by_type.setdefault(row["type"], []).append(score)
 
         if score < 1.0:
@@ -101,7 +113,7 @@ def evaluate_metric(evaluated: list[dict], metric_name: str, top_k: int) -> None
                     "score": score,
                     "query": row["query"],
                     "expected": row["expected_sources"],
-                    "got": list(dict.fromkeys(retrieved_sources)),
+                    "got": ranked,
                 }
             )
 
@@ -122,28 +134,11 @@ def evaluate_metric(evaluated: list[dict], metric_name: str, top_k: int) -> None
             print(f"      got:      {m['got']}")
 
 
-def evaluate_score_gap(evaluated: list[dict], top_k: int) -> None:
-    """Check whether real FastAPI questions get higher similarity scores than out-of-scope ones."""
-    pos_top1 = [r["hits"][0]["score"] for r in evaluated if r["expected_sources"] and r["hits"]]
-    neg_top1 = [r["hits"][0]["score"] for r in evaluated if not r["expected_sources"] and r["hits"]]
-
-    print(f"\n=== SCORE GAP @ {top_k} (Top-1 Cosine Similarity) ===")
-    print(f"Positive queries ({len(pos_top1)}): avg={sum(pos_top1)/len(pos_top1):.3f}, min={min(pos_top1):.3f}, max={max(pos_top1):.3f}")
-    print(f"Negative queries ({len(neg_top1)}): avg={sum(neg_top1)/len(neg_top1):.3f}, min={min(neg_top1):.3f}, max={max(neg_top1):.3f}")
-
-    gap = (sum(pos_top1) / len(pos_top1)) - (sum(neg_top1) / len(neg_top1))
-    print(f"Average separation gap: {gap:+.3f}")
-    for r in evaluated:
-        if not r["expected_sources"]:
-            top = r["hits"][0]
-            print(f"  [{r['id']}] score={top['score']:.3f} ({top['source']}) | {r['query']}")
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate Naive RAG retrieval one metric at a time.")
     parser.add_argument(
         "--metric",
-        choices=[*METRICS.keys(), "score_gap", "all"],
+        choices=[*METRICS.keys(), "all"],
         default="hit_rate",
         help="Which parameter to evaluate (default: hit_rate).",
     )
@@ -156,9 +151,6 @@ def main() -> None:
     if args.metric == "all":
         for name in METRICS:
             evaluate_metric(evaluated, name, args.k)
-        evaluate_score_gap(evaluated, args.k)
-    elif args.metric == "score_gap":
-        evaluate_score_gap(evaluated, args.k)
     else:
         evaluate_metric(evaluated, args.metric, args.k)
 

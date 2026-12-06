@@ -14,18 +14,18 @@
 {"id": "d14", "type": "direct", "query": "How do I stream server-sent events to the client?", "expected_sources": ["tutorial/server-sent-events.md"]}
 {"id": "s01", "type": "symbol", "query": "What does FastAPI(..., strict_content_type=...) do?", "expected_sources": ["advanced/strict-content-type.md"]}
 {"id": "s02", "type": "symbol", "query": "What is max_body_size?", "expected_sources": ["advanced/request-body-limits.md"]}
-{"id": "s03", "type": "symbol", "query": "HTTP status code 422", "expected_sources": ["tutorial/handling-errors.md", "tutorial/query-params.md", "advanced/additional-responses.md"]}
+{"id": "s03", "type": "symbol", "query": "HTTP status code 422", "expected_sources": ["tutorial/handling-errors.md", "tutorial/query-params.md", "advanced/additional-responses.md"], "match": "any"}
 {"id": "s04", "type": "symbol", "query": "RequestValidationError", "expected_sources": ["tutorial/handling-errors.md"]}
 {"id": "s05", "type": "symbol", "query": "response_model_exclude_unset", "expected_sources": ["tutorial/response-model.md"]}
 {"id": "s06", "type": "symbol", "query": "app.dependency_overrides", "expected_sources": ["advanced/testing-dependencies.md"]}
 {"id": "s07", "type": "symbol", "query": "separate_input_output_schemas=False", "expected_sources": ["how-to/separate-openapi-schemas.md"]}
 {"id": "s08", "type": "symbol", "query": "swagger_ui_parameters", "expected_sources": ["how-to/configure-swagger-ui.md"]}
-{"id": "s09", "type": "symbol", "query": "generate_unique_id_function", "expected_sources": ["advanced/generate-clients.md"]}
+{"id": "s09", "type": "symbol", "query": "generate_unique_id_function", "expected_sources": ["advanced/generate-clients.md", "advanced/path-operation-advanced-configuration.md"], "match": "any"}
 {"id": "s10", "type": "symbol", "query": "SecurityScopes", "expected_sources": ["advanced/security/oauth2-scopes.md"]}
 {"id": "s11", "type": "symbol", "query": "WSGIMiddleware", "expected_sources": ["advanced/wsgi.md"]}
-{"id": "s12", "type": "symbol", "query": "openapi_url=None", "expected_sources": ["tutorial/metadata.md", "how-to/conditional-openapi.md"]}
-{"id": "s13", "type": "symbol", "query": "uvicorn --forwarded-allow-ips", "expected_sources": ["advanced/behind-a-proxy.md", "deployment/https.md"]}
-{"id": "s14", "type": "symbol", "query": "WWW-Authenticate header", "expected_sources": ["how-to/authentication-error-status-code.md", "advanced/security/http-basic-auth.md", "tutorial/security/simple-oauth2.md"]}
+{"id": "s12", "type": "symbol", "query": "openapi_url=None", "expected_sources": ["tutorial/metadata.md", "how-to/conditional-openapi.md"], "match": "any"}
+{"id": "s13", "type": "symbol", "query": "uvicorn --forwarded-allow-ips", "expected_sources": ["advanced/behind-a-proxy.md", "deployment/https.md"], "match": "any"}
+{"id": "s14", "type": "symbol", "query": "WWW-Authenticate header", "expected_sources": ["how-to/authentication-error-status-code.md", "advanced/security/http-basic-auth.md", "tutorial/security/simple-oauth2.md"], "match": "any"}
 {"id": "m01", "type": "multi", "query": "How do I use a dependency to get the current user from an OAuth2 bearer token?", "expected_sources": ["tutorial/dependencies/index.md", "tutorial/security/get-current-user.md"]}
 {"id": "m02", "type": "multi", "query": "How do I override a database dependency with a test database in tests?", "expected_sources": ["advanced/testing-dependencies.md", "how-to/testing-database.md"]}
 {"id": "m03", "type": "multi", "query": "How do I raise an HTTPException inside a dependency that uses yield?", "expected_sources": ["tutorial/dependencies/dependencies-with-yield.md", "tutorial/handling-errors.md"]}
