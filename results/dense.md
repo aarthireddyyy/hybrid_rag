@@ -1,3 +1,4 @@
+
 === HIT_RATE @ 5 ===
 Overall (37 queries): 0.973
   - direct   (14 queries): 1.000
@@ -21,15 +22,15 @@ Non-perfect cases (7):
       got:      ['tutorial/response-status-code.md', 'tutorial/path-operation-configuration.md', 'reference/status.md']
   [m01] (multi) recall=0.50 | How do I use a dependency to get the current user from an OAuth2 bearer token?
       expected: ['tutorial/dependencies/index.md', 'tutorial/security/get-current-user.md']
-      got:      ['tutorial/security/get-current-user.md', 'tutorial/security/simple-oauth2.md', 'advanced/security/oauth2-scopes.md', 'tutorial/security/oauth2-jwt.md']      
+      got:      ['tutorial/security/get-current-user.md', 'tutorial/security/simple-oauth2.md', 'advanced/security/oauth2-scopes.md', 'tutorial/security/oauth2-jwt.md']
   [m02] (multi) recall=0.50 | How do I override a database dependency with a test database in tests?
-      expected: ['advanced/testing-dependencies.md', 'how-to/testing-database.md']     
+      expected: ['advanced/testing-dependencies.md', 'how-to/testing-database.md']
       got:      ['advanced/testing-dependencies.md', 'advanced/settings.md', 'tutorial/dependencies/sub-dependencies.md']
   [m03] (multi) recall=0.50 | How do I raise an HTTPException inside a dependency that uses yield?
       expected: ['tutorial/dependencies/dependencies-with-yield.md', 'tutorial/handling-errors.md']
       got:      ['tutorial/dependencies/dependencies-with-yield.md', 'advanced/advanced-dependencies.md']
   [m04] (multi) recall=0.50 | How do I accept form fields and an uploaded file in the same request?
-      expected: ['tutorial/request-forms-and-files.md', 'tutorial/request-files.md']   
+      expected: ['tutorial/request-forms-and-files.md', 'tutorial/request-files.md']
       got:      ['tutorial/request-forms-and-files.md', 'tutorial/request-form-models.md', 'tutorial/request-forms.md']
   [m07] (multi) recall=0.50 | How do I set a custom status code and add a response header in a path operation?
       expected: ['advanced/response-change-status-code.md', 'advanced/response-headers.md']
@@ -48,7 +49,7 @@ Non-perfect cases (8):
   [d02] (direct) mrr=0.50 | How do I declare optional query parameters with default values?
       expected: ['tutorial/query-params.md']
       got:      ['tutorial/query-params-str-validations.md', 'tutorial/query-params.md']
-  [d03] (direct) mrr=0.50 | How do I send a JSON request body using a Pydantic model?  
+  [d03] (direct) mrr=0.50 | How do I send a JSON request body using a Pydantic model?
       expected: ['tutorial/body.md']
       got:      ['advanced/json-base64-bytes.md', 'tutorial/body.md', 'tutorial/body-nested-models.md', 'tutorial/body-multiple-params.md', 'alternatives.md']
   [d04] (direct) mrr=0.50 | How do I handle file uploads?
@@ -80,7 +81,7 @@ Non-perfect cases (14):
   [d02] (direct) ndcg=0.63 | How do I declare optional query parameters with default values?
       expected: ['tutorial/query-params.md']
       got:      ['tutorial/query-params-str-validations.md', 'tutorial/query-params.md']
-  [d03] (direct) ndcg=0.63 | How do I send a JSON request body using a Pydantic model? 
+  [d03] (direct) ndcg=0.63 | How do I send a JSON request body using a Pydantic model?
       expected: ['tutorial/body.md']
       got:      ['advanced/json-base64-bytes.md', 'tutorial/body.md', 'tutorial/body-nested-models.md', 'tutorial/body-multiple-params.md', 'alternatives.md']
   [d04] (direct) ndcg=0.63 | How do I handle file uploads?
@@ -100,10 +101,52 @@ Non-perfect cases (14):
       got:      ['alternatives.md', 'tutorial/debugging.md', 'advanced/behind-a-proxy.md', 'advanced/websockets.md']
   [m01] (multi) ndcg=0.61 | How do I use a dependency to get the current user from an OAuth2 bearer token?
       expected: ['tutorial/dependencies/index.md', 'tutorial/security/get-current-user.md']
-      got:      ['tutorial/security/get-current-user.md', 'tutorial/security/simple-oauth2.md', 'advanced/security/oauth2-scopes.md', 'tutorial/security/oauth2-jwt.md']      
+      got:      ['tutorial/security/get-current-user.md', 'tutorial/security/simple-oauth2.md', 'advanced/security/oauth2-scopes.md', 'tutorial/security/oauth2-jwt.md']
   [m02] (multi) ndcg=0.61 | How do I override a database dependency with a test database in tests?
-      expected: ['advanced/testing-dependencies.md', 'how-to/testing-database.md']     
+      expected: ['advanced/testing-dependencies.md', 'how-to/testing-database.md']
       got:      ['advanced/testing-dependencies.md', 'advanced/settings.md', 'tutorial/dependencies/sub-dependencies.md']
   [m03] (multi) ndcg=0.61 | How do I raise an HTTPException inside a dependency that uses yield?
       expected: ['tutorial/dependencies/dependencies-with-yield.md', 'tutorial/handling-errors.md']
       got:      ['tutorial/dependencies/dependencies-with-yield.md', 'advanced/advanced-dependencies.md']
+
+C:\Users\hp\Desktop\hybrid_rag>python -m eval.eval_retrieval --metric all --save dense
+
+=== HIT_RATE @ 5 ===
+Overall (37 queries): 0.973
+  - direct   (14 queries): 1.000
+  - symbol   (14 queries): 0.929
+  - multi    ( 9 queries): 1.000
+
+Non-perfect cases (1):
+  [s03] (symbol) hit_rate=0.00 | HTTP status code 422
+      expected: ['tutorial/handling-errors.md', 'tutorial/query-params.md', 'advanced/additional-responses.md']
+      got:      ['tutorial/response-status-code.md', 'tutorial/path-operation-configuration.md', 'reference/status.md']
+
+=== RECALL @ 5 ===
+Overall (37 queries): 0.892
+  - direct   (14 queries): 1.000
+  - symbol   (14 queries): 0.929
+  - multi    ( 9 queries): 0.667
+
+Non-perfect cases (7):
+  [s03] (symbol) recall=0.00 | HTTP status code 422
+      expected: ['tutorial/handling-errors.md', 'tutorial/query-params.md', 'advanced/additional-responses.md']
+      got:      ['tutorial/response-status-code.md', 'tutorial/path-operation-configuration.md', 'reference/status.md']
+  [m01] (multi) recall=0.50 | How do I use a dependency to get the current user from an OAuth2 bearer token?
+      expected: ['tutorial/dependencies/index.md', 'tutorial/security/get-current-user.md']
+      got:      ['tutorial/security/get-current-user.md', 'tutorial/security/simple-oauth2.md', 'advanced/security/oauth2-scopes.md', 'tutorial/security/oauth2-jwt.md']
+  [m02] (multi) recall=0.50 | How do I override a database dependency with a test database in tests?
+      expected: ['advanced/testing-dependencies.md', 'how-to/testing-database.md']
+      got:      ['advanced/testing-dependencies.md', 'advanced/settings.md', 'tutorial/dependencies/sub-dependencies.md']
+  [m03] (multi) recall=0.50 | How do I raise an HTTPException inside a dependency that uses yield?
+      expected: ['tutorial/dependencies/dependencies-with-yield.md', 'tutorial/handling-errors.md']
+      got:      ['tutorial/dependencies/dependencies-with-yield.md', 'advanced/advanced-dependencies.md']
+  [m04] (multi) recall=0.50 | How do I accept form fields and an uploaded file in the same request?
+      expected: ['tutorial/request-forms-and-files.md', 'tutorial/request-files.md']
+      got:      ['tutorial/request-forms-and-files.md', 'tutorial/request-form-models.md', 'tutorial/request-forms.md']
+  [m07] (multi) recall=0.50 | How do I set a custom status code and add a response header in a path operation?
+      expected: ['advanced/response-change-status-code.md', 'advanced/response-headers.md']
+      got:      ['tutorial/path-operation-configuration.md', 'advanced/response-change-status-code.md', 'tutorial/response-status-code.md', 'advanced/additional-status-codes.md']
+  [m09] (multi) recall=0.50 | How do I add a dependency to a whole router or to every path operation in the app?
+      expected: ['tutorial/dependencies/global-dependencies.md', 'tutorial/bigger-applications.md']
+      got:      ['tutorial/bigger-applications.md', 'tutorial/frontend.md']
