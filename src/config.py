@@ -25,6 +25,12 @@ CHUNK_OVERLAP = 150
 
 # Retrieval & Generation settings
 TOP_K = 5
+
+# Hybrid retrieval settings
+CANDIDATE_K = 20  # chunks fetched by dense and BM25 each, and sent to the reranker
+RRF_K = 60  # Reciprocal Rank Fusion constant (standard value)
+RERANKER_MODEL = "Xenova/ms-marco-MiniLM-L-6-v2"
+
 GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
 
 

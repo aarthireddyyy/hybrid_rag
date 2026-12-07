@@ -1,13 +1,20 @@
 import argparse
 import json
+from functools import partial
 from math import log2
 from pathlib import Path
 from typing import Callable
 
 from src.config import BASE_DIR, TOP_K
-from src.retriever import retrieve
+from src.retriever import retrieve, retrieve_hybrid
 
 GOLDEN_PATH = BASE_DIR / "eval" / "golden.jsonl"
+
+RETRIEVERS: dict[str, Callable[..., list[dict]]] = {
+    "dense": retrieve,
+    "hybrid": partial(retrieve_hybrid, rerank=False),
+    "hybrid_ce": retrieve_hybrid,
+}
 
 
 def load_golden(path: Path = GOLDEN_PATH) -> list[dict]:
@@ -83,16 +90,16 @@ METRICS: dict[str, Callable[[list[str], set[str], str], float]] = {
 }
 
 
-def run_retrieval(rows: list[dict], top_k: int) -> list[dict]:
-    """Run retrieve() once per query and attach hits so all metrics reuse them."""
+def run_retrieval(rows: list[dict], top_k: int, retriever_fn: Callable[..., list[dict]]) -> list[dict]:
+    """Run the chosen retriever once per query and attach hits so all metrics reuse them."""
     evaluated: list[dict] = []
     for row in rows:
-        hits = retrieve(query=row["query"], top_k=top_k)
+        hits = retriever_fn(query=row["query"], top_k=top_k)
         evaluated.append({**row, "hits": hits})
     return evaluated
 
 
-def evaluate_metric(evaluated: list[dict], metric_name: str, top_k: int) -> None:
+def evaluate_metric(evaluated: list[dict], metric_name: str, top_k: int, retriever: str) -> None:
     """Compute and print one retrieval metric overall, by query type, and its misses."""
     metric_fn = METRICS[metric_name]
     positive_rows = [r for r in evaluated if r["expected_sources"]]
@@ -120,7 +127,7 @@ def evaluate_metric(evaluated: list[dict], metric_name: str, top_k: int) -> None
     all_scores = [s for scores in by_type.values() for s in scores]
     overall = sum(all_scores) / len(all_scores)
 
-    print(f"\n=== {metric_name.upper()} @ {top_k} ===")
+    print(f"\n=== {metric_name.upper()} @ {top_k} ({retriever}) ===")
     print(f"Overall ({len(all_scores)} queries): {overall:.3f}")
     for qtype, scores in by_type.items():
         avg = sum(scores) / len(scores)
@@ -143,16 +150,22 @@ def main() -> None:
         help="Which parameter to evaluate (default: hit_rate).",
     )
     parser.add_argument("--k", type=int, default=TOP_K, help=f"Top K chunks to retrieve (default: {TOP_K}).")
+    parser.add_argument(
+        "--retriever",
+        choices=RETRIEVERS.keys(),
+        default="dense",
+        help="dense | hybrid (BM25+dense RRF) | hybrid_ce (RRF + cross-encoder rerank). Default: dense.",
+    )
     args = parser.parse_args()
 
     rows = load_golden()
-    evaluated = run_retrieval(rows, top_k=args.k)
+    evaluated = run_retrieval(rows, top_k=args.k, retriever_fn=RETRIEVERS[args.retriever])
 
     if args.metric == "all":
         for name in METRICS:
-            evaluate_metric(evaluated, name, args.k)
+            evaluate_metric(evaluated, name, args.k, args.retriever)
     else:
-        evaluate_metric(evaluated, args.metric, args.k)
+        evaluate_metric(evaluated, args.metric, args.k, args.retriever)
 
 
 if __name__ == "__main__":
